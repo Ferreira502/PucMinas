@@ -1,0 +1,283 @@
+{
+  "outliers_iqr_count": 4,
+  "outliers_iqr_indices": [
+    15,
+    32,
+    33,
+    60
+  ],
+  "norm_comparison": [
+    {
+      "Normalização": "Sem normalização",
+      "Inércia (WCSS)": 78.851,
+      "Silhouette": 0.5528,
+      "Davies-Bouldin": 0.662,
+      "Calinski-Harabasz": 561.63,
+      "ARI": 0.7302,
+      "Acurácia Mapeada (%)": 89.33,
+      "Erros (de 150)": 16
+    },
+    {
+      "Normalização": "StandardScaler (Z-score)",
+      "Inércia (WCSS)": 139.82,
+      "Silhouette": 0.4599,
+      "Davies-Bouldin": 0.8336,
+      "Calinski-Harabasz": 241.9,
+      "ARI": 0.6201,
+      "Acurácia Mapeada (%)": 83.33,
+      "Erros (de 150)": 25
+    },
+    {
+      "Normalização": "MinMaxScaler [0, 1]",
+      "Inércia (WCSS)": 6.982,
+      "Silhouette": 0.5048,
+      "Davies-Bouldin": 0.7603,
+      "Calinski-Harabasz": 359.85,
+      "ARI": 0.7163,
+      "Acurácia Mapeada (%)": 88.67,
+      "Erros (de 150)": 17
+    },
+    {
+      "Normalização": "RobustScaler (Mediana/IQR)",
+      "Inércia (WCSS)": 73.184,
+      "Silhouette": 0.4436,
+      "Davies-Bouldin": 0.8306,
+      "Calinski-Harabasz": 177.64,
+      "ARI": 0.5803,
+      "Acurácia Mapeada (%)": 81.33,
+      "Erros (de 150)": 28
+    },
+    {
+      "Normalização": "StandardScaler (sem 4 outliers)",
+      "Inércia (WCSS)": 134.346,
+      "Silhouette": 0.467,
+      "Davies-Bouldin": 0.8311,
+      "Calinski-Harabasz": 239.31,
+      "ARI": 0.5853,
+      "Acurácia Mapeada (%)": 81.51,
+      "Erros (de 150)": 27
+    },
+    {
+      "Normalização": "MinMaxScaler (sem 4 outliers)",
+      "Inércia (WCSS)": 7.989,
+      "Silhouette": 0.4772,
+      "Davies-Bouldin": 0.8122,
+      "Calinski-Harabasz": 306.69,
+      "ARI": 0.6619,
+      "Acurácia Mapeada (%)": 86.3,
+      "Erros (de 150)": 20
+    }
+  ],
+  "metrics_by_k": [
+    {
+      "k": 2,
+      "WCSS": 12.1278,
+      "Silhouette": 0.63,
+      "Davies-Bouldin": 0.4862,
+      "Calinski-Harabasz": 354.37
+    },
+    {
+      "k": 3,
+      "WCSS": 6.9822,
+      "Silhouette": 0.5048,
+      "Davies-Bouldin": 0.7603,
+      "Calinski-Harabasz": 359.85
+    },
+    {
+      "k": 4,
+      "WCSS": 5.5169,
+      "Silhouette": 0.4451,
+      "Davies-Bouldin": 0.9004,
+      "Calinski-Harabasz": 314.47
+    },
+    {
+      "k": 5,
+      "WCSS": 4.5809,
+      "Silhouette": 0.3526,
+      "Davies-Bouldin": 0.957,
+      "Calinski-Harabasz": 289.51
+    },
+    {
+      "k": 6,
+      "WCSS": 3.9753,
+      "Silhouette": 0.35,
+      "Davies-Bouldin": 0.9689,
+      "Calinski-Harabasz": 269.44
+    },
+    {
+      "k": 7,
+      "WCSS": 3.4736,
+      "Silhouette": 0.338,
+      "Davies-Bouldin": 1.0154,
+      "Calinski-Harabasz": 258.62
+    },
+    {
+      "k": 8,
+      "WCSS": 3.1435,
+      "Silhouette": 0.3304,
+      "Davies-Bouldin": 1.0406,
+      "Calinski-Harabasz": 245.37
+    },
+    {
+      "k": 9,
+      "WCSS": 2.814,
+      "Silhouette": 0.3191,
+      "Davies-Bouldin": 1.0253,
+      "Calinski-Harabasz": 240.21
+    },
+    {
+      "k": 10,
+      "WCSS": 2.5362,
+      "Silhouette": 0.339,
+      "Davies-Bouldin": 0.9245,
+      "Calinski-Harabasz": 236.93
+    }
+  ],
+  "init_comparison": [
+    {
+      "Inicialização": "k-means++",
+      "n_init": 1,
+      "WCSS médio": 7.0384,
+      "WCSS std": 0.0688,
+      "Iterações médias": 5.9,
+      "Silhouette médio": 0.496,
+      "ARI médio": 0.7102
+    },
+    {
+      "Inicialização": "k-means++",
+      "n_init": 20,
+      "WCSS médio": 6.9822,
+      "WCSS std": 0.0,
+      "Iterações médias": 5.0,
+      "Silhouette médio": 0.5048,
+      "ARI médio": 0.7163
+    },
+    {
+      "Inicialização": "random",
+      "n_init": 1,
+      "WCSS médio": 7.4154,
+      "WCSS std": 1.1607,
+      "Iterações médias": 6.5,
+      "Silhouette médio": 0.4976,
+      "ARI médio": 0.6833
+    },
+    {
+      "Inicialização": "random",
+      "n_init": 20,
+      "WCSS médio": 6.9822,
+      "WCSS std": 0.0,
+      "Iterações médias": 6.9,
+      "Silhouette médio": 0.5048,
+      "ARI médio": 0.7163
+    }
+  ],
+  "distance_comparison": [
+    {
+      "Métrica de Distância": "Euclidiana (L2)",
+      "Silhouette (própria)": 0.5048,
+      "Silhouette (Euclidiana)": 0.5048,
+      "Davies-Bouldin": 0.7603,
+      "Calinski-Harabasz": 359.85,
+      "ARI": 0.7163,
+      "Acurácia Mapeada (%)": 88.67,
+      "Erros": 17
+    },
+    {
+      "Métrica de Distância": "Manhattan (L1 / K-Medians)",
+      "Silhouette (própria)": 0.532,
+      "Silhouette (Euclidiana)": 0.5024,
+      "Davies-Bouldin": 0.7636,
+      "Calinski-Harabasz": 357.21,
+      "ARI": 0.7437,
+      "Acurácia Mapeada (%)": 90.0,
+      "Erros": 15
+    },
+    {
+      "Métrica de Distância": "Cosseno (Spherical)",
+      "Silhouette (própria)": 0.5938,
+      "Silhouette (Euclidiana)": 0.3245,
+      "Davies-Bouldin": 2.0297,
+      "Calinski-Harabasz": 196.8,
+      "ARI": 0.5113,
+      "Acurácia Mapeada (%)": 72.67,
+      "Erros": 41
+    }
+  ],
+  "algos_comparison": [
+    {
+      "Algoritmo": "K-Means (k=3)",
+      "Grupos Encontrados": 3,
+      "Ruído": 0,
+      "Silhouette": 0.5048,
+      "Davies-Bouldin": 0.7603,
+      "Calinski-Harabasz": 359.85,
+      "ARI": 0.7163,
+      "NMI": 0.7419,
+      "Acurácia Mapeada (%)": 88.67
+    },
+    {
+      "Algoritmo": "DBSCAN (eps=0.18, ms=5)",
+      "Grupos Encontrados": 2,
+      "Ruído": 5,
+      "Silhouette": 0.6432,
+      "Davies-Bouldin": 0.4701,
+      "Calinski-Harabasz": 379.01,
+      "ARI": 0.5503,
+      "NMI": 0.6858,
+      "Acurácia Mapeada (%)": null
+    },
+    {
+      "Algoritmo": "SOM (grade 1x3)",
+      "Grupos Encontrados": 3,
+      "Ruído": 0,
+      "Silhouette": 0.5048,
+      "Davies-Bouldin": 0.7603,
+      "Calinski-Harabasz": 359.85,
+      "ARI": 0.7163,
+      "NMI": 0.7419,
+      "Acurácia Mapeada (%)": 88.67
+    }
+  ],
+  "kmeans_errors_count": 17,
+  "kmeans_accuracy_pct": 88.67,
+  "confusion_matrix": [
+    [
+      50,
+      0,
+      0
+    ],
+    [
+      0,
+      47,
+      3
+    ],
+    [
+      0,
+      14,
+      36
+    ]
+  ],
+  "error_indices": [
+    50,
+    52,
+    77,
+    101,
+    106,
+    113,
+    119,
+    121,
+    123,
+    126,
+    127,
+    133,
+    134,
+    138,
+    142,
+    146,
+    149
+  ],
+  "pca_variance_ratio": [
+    0.8414,
+    0.1175
+  ]
+}
