@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎓 PucMinas
+# PucMinas
 
 **Repositório acadêmico com projetos, trabalhos, exercícios e materiais desenvolvidos ao longo da graduação.**
 
@@ -18,7 +18,7 @@ Este repositório reúne **todo o material desenvolvido durante minha graduaçã
 
 A ideia é manter, a evolução dos trabalhos acadêmicos, exercícios, projetos e estudos realizados ao longo do curso.
 
-> 💡 **Este repositório funciona como um histórico da minha trajetória acadêmica e técnica.**
+>  **Este repositório funciona como um histórico da minha trajetória acadêmica e técnica.**
 
 ---
 
@@ -69,7 +69,7 @@ Estudante de Ciência da Computação • Desenvolvimento de Software
 
 <div align="center">
 
-### 🎓 Construído durante a graduação, uma disciplina de cada vez.
+### Construído durante a graduação, uma disciplina de cada vez.
 
 **© PucMinas • Repositório acadêmico**
 
