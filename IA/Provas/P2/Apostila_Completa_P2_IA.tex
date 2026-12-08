@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% ==================== PALETA DE CORES ====================
+\definecolor{navy}{RGB}{22,48,86}
+\definecolor{accent}{RGB}{37,99,168}
+\definecolor{purple}{RGB}{91,33,182}
+\definecolor{darkgreen}{RGB}{22,92,54}
+\definecolor{amber}{RGB}{161,98,7}
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codeframe}{RGB}{190,208,230}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{purple}}{\thesubsubsection}{0.4em}{}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% ==================== ESTILO DE CÓDIGO PYTHON ====================
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    keywordstyle=\color{accent}\bfseries,
+    commentstyle=\color{darkgreen}\itshape,
+    stringstyle=\color{purple},
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+% ==================== CAIXAS DE DESTAQUE ====================
+\newtcolorbox{pegadinha}[1][Pegadinha de Prova]{
+    colback=yellow!8!white,
+    colframe=amber,
+    fonttitle=\bfseries,
+    title=#1
+}
+\newtcolorbox{exemplo}[1][Exemplo Resolvido]{
+    colback=green!5!white,
+    colframe=darkgreen,
+    fonttitle=\bfseries,
+    title=#1
+}
+\newtcolorbox{resumobox}[1][Resumo]{
+    colback=blue!5!white,
+    colframe=navy,
+    fonttitle=\bfseries,
+    title=#1
+}
+
+\begin{document}
+
+% ==================== CAPA / CABEÇALHO ====================
+\begin{tcolorbox}[colback=navy, colframe=navy, arc=3pt, boxrule=0pt, top=10pt, bottom=10pt]
+    \begin{center}
+        {\LARGE \textbf{\color{white} APOSTILA COMPLETA — INTELIGÊNCIA ARTIFICIAL (P2)}}\\[0.4em]
+        {\large \color{blue!15!white} Slides 07 ao 12 + Códigos Python + Todas as Contas Passo a Passo}\\[0.5em]
+        {\small \color{blue!25!white} PUC Minas — Ciência da Computação \quad|\quad Profª Cristiane Neri Nobre}
+    \end{center}
+\end{tcolorbox}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+
+% ==============================================================================
+% MÓDULO 0 — PRÉ-PROCESSAMENTO, BALANCEAMENTO E RANDOM FOREST (COBRADOS EM CÓDIGO)
+% ==============================================================================
+\section{Pré-processamento, Balanceamento e Random Forest (Códigos da P2)}
+
+Mesmo sendo da primeira metade do curso, a professora cobra estes códigos diretamente nas questões fechadas da P2 (em conjunto com Pipelines e Redes Neurais):
+
+\subsection{Balanceamento de Dados: SMOTE, RandomUnderSampler e Data Leakage}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{SMOTE (\textit{Synthetic Minority Over-sampling Technique}):} gera novas instâncias \textbf{sintéticas da classe minoritária} interpolando exemplos reais vizinhos (\texttt{k\_neighbors=5}). Reduz o risco de \textit{overfitting} comparado a simplesmente duplicar linhas. \textbf{Nunca} cria amostras da classe majoritária!
+    \item \textbf{RandomUnderSampler:} remove aleatoriamente exemplos da \textbf{classe majoritária}. Reduz o tempo de treinamento, mas pode causar \textbf{perda de informação} importante.
+    \item \textbf{Data Leakage (Vazamento de Dados):} aplicar \texttt{SMOTE}, \texttt{oversample} ou \texttt{StandardScaler.fit()} \textbf{antes} do \texttt{train\_test\_split} faz cópias de exemplos e estatísticas do teste vazarem para o treino, gerando métricas artificialmente otimistas!
+\end{itemize}
+
+\begin{lstlisting}
+from imblearn.pipeline import Pipeline
+from imblearn.over_sampling import SMOTE
+from imblearn.under_sampling import RandomUnderSampler
+from sklearn.linear_model import LogisticRegression
+
+# CORRETO: dividir antes (train_test_split) e encapsular no Pipeline
+pipeline = Pipeline([
+    ('smote', SMOTE(k_neighbors=5)),       # 1o: cria sinteticos da minoritaria
+    ('under', RandomUnderSampler()),       # 2o: reduz a majoritaria
+    ('modelo', LogisticRegression())       # 3o: treina o classificador
+])
+pipeline.fit(X_train, y_train)             # balanceamento ocorre SO no treino!
+\end{lstlisting}
+
+\begin{pegadinha}[Atenção no Pipeline!]
+    \begin{enumerate}[leftmargin=1.3em]
+        \item O \texttt{Pipeline} evita \textit{data leakage} porque \texttt{SMOTE} e \texttt{RandomUnderSampler} são aplicados \textbf{APENAS no treino}, jamais no teste!
+        \item A \textbf{ordem} das etapas altera o conjunto final: inverter \texttt{smote} e \texttt{under} produz um dataset diferente.
+    \end{enumerate}
+\end{pegadinha}
+
+\subsection{Random Forest (\texttt{scikit-learn})}
+\begin{lstlisting}
+from sklearn.ensemble import RandomForestClassifier
+rf = RandomForestClassifier(n_estimators=200, max_depth=None, bootstrap=True, random_state=42)
+\end{lstlisting}
+\begin{itemize}[leftmargin=1.4em]
+    \item \texttt{bootstrap=True}: cada árvore é treinada em uma amostra gerada \textbf{com reposição} (\textit{bagging}).
+    \item \texttt{max\_depth=None}: as árvores crescem sem limite de profundidade até ficarem puras (ou atingirem \texttt{min\_samples\_split}).
+    \item \texttt{n\_estimators}: aumentar o número de árvores \textbf{reduz a variância} do modelo — \textbf{não} aumenta o viés!
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 07 — REGRAS DE ASSOCIAÇÃO E APRIORI
+% ==============================================================================
+\section{Slide 07 — Regras de Associação e Algoritmo Apriori}
+
+\subsection{Conceito e Métricas}
+Regras de associação são técnicas \textbf{não supervisionadas} que descobrem relações de afinidade na forma $A \rightarrow B$ ($A$ = \textbf{antecedente}, $B$ = \textbf{consequente}).
+
+\begin{align*}
+    \text{Suporte}(A \rightarrow B) &= P(A \cap B) = \frac{\text{nº de transações com } A \text{ e } B}{\text{total de transações}} \\
+    \text{Confiança}(A \rightarrow B) &= P(B \mid A) = \frac{\text{Suporte}(A \cup B)}{\text{Suporte}(A)} \\
+    \text{Lift}(A \rightarrow B) &= \frac{\text{Confiança}(A \rightarrow B)}{\text{Suporte}(B)} = \frac{P(A \cap B)}{P(A) \cdot P(B)}
+\end{align*}
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Lift $> 1$:} associação positiva (comprar $A$ aumenta a chance de comprar $B$).
+    \item \textbf{Lift $= 1$:} $A$ e $B$ são independentes.
+    \item \textbf{Lift $< 1$:} associação negativa (comprar $A$ diminui a chance de comprar $B$).
+\end{itemize}
+
+\subsection{Algoritmo Apriori e Código Python}
+O \textbf{Apriori} explora a \textbf{propriedade anti-monotônica}: se um conjunto de itens (\textit{itemset}) é infrequente ($\text{suporte} < \texttt{min\_support}$), qualquer superconjunto dele também será infrequente e é podado imediatamente.
+
+\begin{lstlisting}
+from apyori import apriori
+regras_1 = list(apriori(transactions=transacoes, min_support=0.05, min_confidence=0.3))
+regras_2 = list(apriori(transactions=transacoes, min_support=0.20, min_confidence=0.3))
+\end{lstlisting}
+
+\begin{pegadinha}[O que muda ao alterar \texttt{min\_support}?]
+    \begin{itemize}[leftmargin=1.3em]
+        \item \texttt{min\_support} \textbf{menor} (\texttt{0.05} vs.\ \texttt{0.20}) $\implies$ filtro mais brando $\implies$ \textbf{mais itemsets frequentes} $\implies$ \textbf{mais regras} (em \texttt{regras\_1} entram todos os itemsets com suporte entre 5\% e 20\%).
+        \item Aumentar \texttt{min\_support} \textbf{afeta diretamente} a etapa de geração de regras, pois regras só são criadas a partir dos itemsets frequentes.
+    \end{itemize}
+\end{pegadinha}
+
+% ==============================================================================
+% SLIDE 08 — REDES NEURAIS: PERCEPTRON, MLP E BACKPROPAGATION
+% ==============================================================================
+\section{Slide 08 — Redes Neurais: Perceptron, MLP e Backpropagation}
+
+\subsection{Neurônio de McCulloch-Pitts e Perceptron}
+\begin{itemize}[leftmargin=1.4em]
+    \item O neurônio de \textbf{McCulloch-Pitts} é um circuito \textbf{binário} (ativado ou desativado — \textbf{nunca ternário!}), com soma ponderada das entradas e função de ativação degrau (\textit{Hard Limit}).
+    \item \textbf{Perceptron de camada única:} traça uma única fronteira linear (reta/hiperplano). Resolve problemas \textbf{linearmente separáveis} (AND, OR, $A \rightarrow B$), mas \textbf{NÃO resolve XOR} ($A \leftrightarrow \neg B$).
+    \item \textbf{Papel do Bias ($w_0$ com $x_0 = 1$):} permite deslocar a reta fora da origem. Sem bias, a entrada $(0,0)$ gera $z = w_1\cdot 0 + w_2\cdot 0 = 0$; com degrau ($z \ge 0 \Rightarrow \hat{y} = 1$), $(0,0)$ sempre produz $1$, impedindo o Perceptron de aprender o AND (onde $(0,0) \to 0$).
+\end{itemize}
+
+\subsubsection{Equações do Perceptron (Convenção da Profª Cristiane)}
+$$z = \mathbf{w} \cdot \mathbf{x} = w_0 \cdot 1 + w_1 x_1 + w_2 x_2, \qquad \hat{y} = \begin{cases} 1, & \text{se } z \ge 0 \\ 0, & \text{caso contrário} \end{cases}$$
+$$\mathbf{w}_{\text{novo}} = \mathbf{w}_{\text{atual}} + \eta\,(y - \hat{y})\,\mathbf{x}$$
+
+\begin{itemize}[leftmargin=1.4em]
+    \item A atualização só ocorre quando há \textbf{erro} ($y \neq \hat{y}$). Se acertou, $(y - \hat{y}) = 0$ e $\mathbf{w}$ não muda.
+    \item \textbf{Teorema da Convergência:} se os dados forem linearmente separáveis, converge em número finito de passos; caso contrário (ex.: XOR), oscila indefinidamente.
+\end{itemize}
+
+\begin{exemplo}[Conta 1 — Executando 1 Época do Perceptron Linha a Linha (Estilo Quiz)]
+\begin{lstlisting}
+w = np.array([0.2, -0.4, 0.3])   # [w0 (bias), w1, w2]
+eta = 0.1
+X = np.array([[1,0,0], [1,0,1], [1,1,0], [1,1,1]])  # x0 = 1
+y = np.array([0, 0, 0, 1])                          # porta AND
+for xi, yi in zip(X, y):
+    z = w @ xi
+    y_hat = 1 if z >= 0 else 0
+    w = w + eta * (yi - y_hat) * xi
+\end{lstlisting}
+\textbf{Atenção:} como a atualização está \textbf{dentro do \texttt{for}}, $\mathbf{w}$ muda imediatamente após cada erro!
+\begin{center}
+\small
+\begin{tabular}{cccccccl}
+\toprule
+\textbf{Linha} & $\mathbf{x}_i$ & $\mathbf{w}$ antes & $z = \mathbf{w}\cdot\mathbf{x}_i$ & $\hat{y}$ & $y_i$ & Erro & $\mathbf{w}$ depois \\
+\midrule
+1 & $[1,0,0]$ & $[0.2,-0.4,0.3]$ & $+0.2$ & 1 & 0 & $-1$ & $[0.1,-0.4,0.3]$ (att.\ 1) \\
+2 & $[1,0,1]$ & $[0.1,-0.4,0.3]$ & $+0.4$ & 1 & 0 & $-1$ & $[0.0,-0.4,0.2]$ (att.\ 2) \\
+3 & $[1,1,0]$ & $[0.0,-0.4,0.2]$ & $-0.4$ & 0 & 0 & $0$  & $[0.0,-0.4,0.2]$ (igual) \\
+4 & $[1,1,1]$ & $[0.0,-0.4,0.2]$ & $-0.2$ & 0 & 1 & $+1$ & $\mathbf{[0.1,-0.3,0.3]}$ (att.\ 3) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Resultado:} \texttt{[0.1 -0.3  0.3]}, com \textbf{3 atualizações}.
+\end{exemplo}
+
+\subsection{MLP (Multilayer Perceptron) e Backpropagation}
+A \textbf{MLP} resolve problemas não linearmente separáveis (como o XOR) graças à combinação de \textbf{camada(s) oculta(s) + função de ativação não linear}. O \textbf{Backpropagation} é um algoritmo \textbf{supervisionado} que usa a \textbf{regra da cadeia} (\textit{chain rule}) para propagar o erro \textbf{da saída para a entrada} (nunca da entrada para a saída!), exigindo funções de ativação diferenciáveis.
+
+\subsubsection{Caso A — Backpropagation com Sigmoide (Convenção Lista 7 / Quiz)}
+$$\sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \sigma'(z) = y(1 - y)$$
+$$\delta_{\text{saída}} = (d - y) \cdot y(1 - y), \qquad \delta_{\text{oculto}} = h(1 - h) \cdot \sum \big(w \cdot \delta_{\text{saída}}\big)$$
+$$\Delta w = \eta \cdot \delta \cdot x, \qquad w_{\text{novo}} = w + \Delta w$$
+
+\begin{pegadinha}[Saturação da Sigmoide (Vanishing Gradient)]
+    Quando a saída da sigmoide fica muito perto de $0$ ou de $1$, o fator $y(1 - y) \approx 0$. Consequentemente, $\delta \approx 0$ e $\Delta w \approx 0$: os pesos quase não mudam, gerando \textbf{platôs} no treinamento. Além disso, $\delta_{\text{oculto}}$ \textbf{só pode ser calculado depois} de $\delta_{\text{saída}}$.
+\end{pegadinha}
+
+\subsubsection{Caso B — Backpropagation com ReLU e Saída Linear (Convenção P2/02)}
+\begin{exemplo}[Conta 2 — MLP com ReLU + Regra da Cadeia]
+Dados: $\mathbf{x} = [1, 2]^T$, $W^{(1)} = \begin{bmatrix} 0{,}1 & -0{,}2 \\ 0{,}4 & 0{,}3 \end{bmatrix}$, ativação ReLU, saída linear $W^{(2)} = [0{,}5,\; -1]$, alvo $y = 1$ e custo $E = \frac{1}{2}(y - \hat{y})^2$.
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Forward (oculta):} $z_1^{(1)} = 0{,}1(1) - 0{,}2(2) = -0{,}3$; \; $z_2^{(1)} = 0{,}4(1) + 0{,}3(2) = 1{,}0$.\\
+    Aplicando $\text{ReLU}(z) = \max(0, z)$: $h_1 = \max(0, -0{,}3) = \mathbf{0}$, \; $h_2 = \max(0, 1{,}0) = \mathbf{1} \implies \mathbf{h = [0, 1]}$.
+    \item \textbf{Forward (saída):} $\hat{y} = 0{,}5(0) + (-1)(1) = \mathbf{-1}$.
+    \item \textbf{Backward (peso da saída $W_1^{(2)}$):}
+    $$\frac{\partial E}{\partial W_1^{(2)}} = \frac{\partial E}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial W_1^{(2)}} = (\hat{y} - y)\,h_1 = (-1 - 1)\cdot 0 = \mathbf{0}$$
+    \item \textbf{Backward (peso da oculta $W_{11}^{(1)}$):}
+    $$\frac{\partial E}{\partial W_{11}^{(1)}} = (\hat{y} - y)\cdot W_1^{(2)}\cdot \underbrace{\text{ReLU}'(-0{,}3)}_{=\,\mathbf{0}}\cdot x_1 = \mathbf{0} \quad (\text{nula!})$$
+\end{enumerate}
+\end{exemplo}
+
+\subsection{SGD vs.\ Mini-batch}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{SGD (1 instância por vez):} atualiza pesos após cada exemplo (muitas atualizações por época, gradiente ruidoso).
+    \item \textbf{Mini-batch (ex.: 32 instâncias):} calcula a \textbf{média} do gradiente sobre 32 exemplos e faz 1 atualização por lote $\implies$ atualizações \textbf{menos ruidosas} e \textbf{menos atualizações por época} que no SGD.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 09 — AGRUPAMENTO (K-MEANS E MÉTRICAS)
+% ==============================================================================
+\section{Slide 09 — Agrupamento (K-means, Cotovelo e Silhouette)}
+
+Agrupamento (\textit{clustering}) é uma tarefa \textbf{não supervisionada} que particiona instâncias em grupos pela similaridade (distância).
+
+\subsection{Algoritmo K-means}
+\begin{enumerate}[leftmargin=1.4em]
+    \item Escolhe $k$ centróides iniciais.
+    \item Atribui cada ponto ao centróide mais próximo (geralmente distância Euclidiana).
+    \item Recalcula cada centróide como a média dos pontos atribuídos a ele.
+    \item Repete os passos 2 e 3 até convergir.
+\end{enumerate}
+
+\textbf{Propriedades importantes:} depende diretamente da inicialização dos centróides, converge para um \textbf{ótimo local} (não garante ótimo global), é sensível a escala (exige \texttt{StandardScaler}) e outliers, e requer definir $k$ antecipadamente.
+
+\subsection{Métricas de Avaliação e Escolha de $k$}
+\begin{lstlisting}
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+km = KMeans(n_clusters=k, random_state=42).fit(X_scaled)
+inercia = km.inertia_                                   # Metodo do Cotovelo (Elbow)
+silhueta = silhouette_score(X_scaled, km.labels_)       # Silhouette Score (-1 a +1)
+\end{lstlisting}
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Método do Cotovelo (Inércia / WCSS):} mede a soma das distâncias quadráticas dos pontos até seus centróides. Escolhe-se o $k$ no ponto de dobra onde a queda da inércia passa a ser marginal.
+    \item \textbf{Silhouette Score ($[-1, +1]$):} $s(i) = \dfrac{b(i) - a(i)}{\max(a(i), b(i))}$, onde $a(i)$ é a distância média intra-cluster e $b(i)$ é a distância média ao cluster vizinho mais próximo. Escolhe-se o $k$ de \textbf{maior valor} (maximiza coesão interna e separação entre clusters).
+    \item \textbf{Pegadinha:} se Cotovelo indicar $k=3$ e Silhouette indicar $k=5$, \textbf{nunca} é regra escolher sempre o maior $k$.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 10 — DEEP LEARNING E REDES NEURAIS CONVOLUCIONAIS (CNN)
+% ==============================================================================
+\section{Slide 10 — Deep Learning e Redes Neurais Convolucionais (CNN)}
+
+\subsection{Por que CNN em vez de MLP/Dense para imagens?}
+Camadas totalmente conectadas ignoram a \textbf{estrutura espacial} (tratam pixels vizinhos e distantes da mesma forma) e geram centenas de milhares de parâmetros. A \textbf{CNN} aplica filtros locais com \textbf{compartilhamento de pesos}, reduzindo drasticamente o número de parâmetros (menor chance de \textit{overfitting}) e aprendendo uma hierarquia visual (bordas $\to$ texturas/partes $\to$ objetos completos).
+
+\subsection{Fórmulas Obrigatórias de CNN (Conta 3 da Prova!)}
+Seja $N$ o lado da entrada, $F$ o lado do kernel/filtro, $P$ o \textit{padding} e $S$ o \textit{stride}:
+
+$$\text{Tamanho da Saída} = \frac{N - F + 2P}{S} + 1$$
+
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Parâmetros de uma camada \texttt{Conv2D}:} $(F \times F \times C_{\text{in}} + 1) \times N_{\text{filtros}}$ \quad *(+1 = bias por filtro)*.
+    \item \textbf{Parâmetros de \texttt{MaxPooling2D}, \texttt{AveragePooling2D}, \texttt{GlobalAveragePooling2D} e \texttt{Flatten}:} sempre \textbf{0 parâmetros treináveis}!
+    \item \textbf{Parâmetros de uma camada \texttt{Dense}:} $(N_{\text{entradas}} + 1) \times N_{\text{neurônios}}$.
+    \item \textbf{Padding no Keras:} \texttt{padding='valid'} $\Rightarrow P = 0$ (reduz o tamanho); \texttt{padding='same'} $\Rightarrow$ preserva altura e largura (para kernel $3\times 3$ e $S=1$, equivale a $P = 1$).
+\end{itemize}
+
+\begin{exemplo}[Conta 3 — Dimensões e Parâmetros de uma CNN no Keras]
+\begin{lstlisting}
+model = Sequential([
+    Conv2D(10, (5, 5), strides=1, padding='valid', activation='relu', input_shape=(32, 32, 3)),
+    MaxPooling2D((2, 2), strides=2),
+    Conv2D(20, (3, 3), strides=1, padding='same', activation='relu'),
+    MaxPooling2D((2, 2), strides=2),
+    Flatten(),
+    Dense(10, activation='softmax')
+])
+\end{lstlisting}
+\begin{center}
+\small
+\begin{tabular}{llclc}
+\toprule
+\textbf{Camada} & \textbf{Cálculo da Saída} & \textbf{Saída} & \textbf{Cálculo de Parâmetros} & \textbf{Parâm.} \\
+\midrule
+Entrada & — & $32\times 32\times 3$ & — & 0 \\
+Conv2D (10, $5\times 5$, $P=0$) & $(32-5+0)/1+1=28$ & $28\times 28\times 10$ & $(5\times 5\times 3 + 1)\times 10$ & \textbf{760} \\
+MaxPool ($2\times 2$, $S=2$) & $28/2=14$ & $14\times 14\times 10$ & Pooling não treina pesos & \textbf{0} \\
+Conv2D (20, $3\times 3$, $P=1$) & $(14-3+2)/1+1=14$ & $14\times 14\times 20$ & $(3\times 3\times 10 + 1)\times 20$ & \textbf{1.820} \\
+MaxPool ($2\times 2$, $S=2$) & $14/2=7$ & $7\times 7\times 20$ & Pooling não treina pesos & \textbf{0} \\
+Flatten & $7\times 7\times 20 = 980$ & $980$ & Apenas achata em vetor & \textbf{0} \\
+Dense (10, softmax) & 10 neurônios & $10$ & $(980 + 1)\times 10$ & \textbf{9.810} \\
+\midrule
+\textbf{Total} & — & — & $760 + 1820 + 9810$ & \textbf{12.390} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{exemplo}
+
+\subsection{Convolução Manual, Pooling, ReLU e Arquiteturas Clássicas}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Convolução manual:} desliza a janela do kernel, multiplica elemento a elemento e soma todos os produtos; os pesos do kernel são \textbf{aprendidos} no treinamento (não escolhidos manualmente) e cada kernel gera \textbf{1 mapa de características}.
+    \item \textbf{ReLU:} $\max(0, z)$ é uma função \textbf{NÃO linear} (pegadinha clássica: sem ativação não linear, empilhar várias convoluções equivale a uma única operação linear!).
+    \item \textbf{Pooling:} \textit{Max Pooling} $2\times 2$ ($S=2$) pega o maior valor de cada bloco $2\times 2$; \textit{Global Average Pooling (GAP)} gera 1 valor médio por mapa e pode substituir \texttt{Flatten} + camadas densas. O pooling oferece tolerância a pequenos deslocamentos (não invariância total).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcl}
+\toprule
+\textbf{Arquitetura} & \textbf{Ano} & \textbf{Principal Contribuição} \\
+\midrule
+LeNet      & 1998 & Primeira CNN bem-sucedida (LeCun et al.), reconhecimento de dígitos manuscritos. \\
+AlexNet    & 2012 & Popularizou ReLU e Dropout; marco moderno do Deep Learning no ImageNet. \\
+VGGNet     & 2014 & Redes profundas usando apenas filtros pequenos $3\times 3$ (VGG16, VGG19). \\
+ResNet     & 2015 & Conexões de atalho (\textit{skip connections}) permitindo treinar redes muito profundas. \\
+MobileNets & 2017 & Convoluções separáveis em profundidade, leves para dispositivos móveis. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% SLIDE 11 — MINIMAX, PODA ALFA-BETA E BUSCA A*
+% ==============================================================================
+\section{Slide 11 — Minimax, Poda Alfa-Beta e Busca A*}
+
+\subsection{Minimax e Poda Alfa-Beta}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Minimax:} usado em jogos \textbf{determinísticos de soma zero} (não usa probabilidades; probabilidades são do \textit{Expectiminimax}). Pressupõe que ambos jogam de forma ótima.
+    \item \textbf{Interpretação:} MAX busca maximizar o menor ganho possível (\textit{maximin}); MIN busca minimizar o maior prejuízo possível (\textit{minimax}).
+    \item \textbf{Poda Alfa-Beta (Conta 4):} percorre a árvore em profundidade da esquerda para a direita mantendo $\alpha$ (melhor valor já garantido para MAX, inicia em $-\infty$) e $\beta$ (melhor valor já garantido para MIN, inicia em $+\infty$). \textbf{Regra de corte:} sempre que $\mathbf{\beta \le \alpha}$, poda-se o restante dos filhos à direita!
+\end{itemize}
+
+\subsection{Busca A* e 8-Puzzle}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Função de avaliação:} $f(n) = g(n) + h(n)$, onde $g(n)$ é o custo real do início até $n$ e $h(n)$ é a estimativa até o objetivo.
+    \item \textbf{Heurística admissível:} $\forall n,\; h(n) \le h^*(n)$ (otimista: nunca superestima o custo real). Se for admissível, o A* garante o caminho ótimo. \textbf{Subestimar} não quebra a otimalidade (apenas faz expandir mais nós); \textbf{superestimar} quebra.
+    \item \textbf{8-Puzzle:} tanto a \textbf{Distância de Manhattan} ($\sum (|\Delta\text{linha}| + |\Delta\text{coluna}|)$, ignorando o espaço vazio) quanto o \textbf{número de peças fora do lugar (Hamming)} são admissíveis.
+\end{itemize}
+
+% ==============================================================================
+% SLIDE 12 — MINERAÇÃO DE TEXTOS (NLP)
+% ==============================================================================
+\section{Slide 12 — Mineração de Textos (NLP)}
+
+\subsection{Pipeline de Pré-processamento Textual}
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Limpeza e Tokenização:} converter para minúsculas, remover pontuação/números e dividir em palavras (\textit{tokens}).
+    \item \textbf{Remoção de Stopwords:} retirar palavras muito frequentes sem valor semântico (\textit{the, is, de, a, o}).
+    \item \textbf{Stemming vs.\ Lematização:}
+    \begin{itemize}[leftmargin=1.2em]
+        \item \textbf{Stemming:} remove sufixos de forma heurística/bruta (pode gerar radicais inexistentes).
+        \item \textbf{Lematização (\texttt{WordNetLemmatizer()}):} reduz flexões à \textbf{forma canônica do dicionário} (ex.: \textit{tiver, tenho, tinha, tem} $\rightarrow$ \textbf{ter}).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Vetorização (Texto $\rightarrow$ Matriz Numérica)}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Bag of Words (\texttt{CountVectorizer}):} representa cada documento pela contagem bruta de cada termo.
+    \item \textbf{TF-IDF (\texttt{TfidfVectorizer}):} pondera a frequência do termo no documento pelo inverso de sua frequência na coleção inteira:
+    $$\text{TF-IDF}(t, d) = \text{TF}(t, d) \times \log\!\left(\frac{N}{\text{DF}(t)}\right)$$
+    Valoriza palavras frequentes no documento e raras nos demais (penaliza termos comuns demais).
+    \item \textbf{N-gramas (\texttt{ngram\_range=(1, 2)}):} inclui bigramas (pares de palavras consecutivas, como \textit{``not good''}), preservando negações e expressões compostas.
+\end{itemize}
+
+\begin{lstlisting}
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+tfidf = TfidfVectorizer(stop_words='english', ngram_range=(1, 2), min_df=3)
+X_train_vec = tfidf.fit_transform(X_train_text)   # fit SOMENTE no treino!
+X_test_vec  = tfidf.transform(X_test_text)        # apenas transform no teste!
+\end{lstlisting}
+
+\begin{resumobox}[Checklist Final de Revisão — Top 8 Pegadinhas da P2]
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Perceptron no \texttt{for}:} atualiza $\mathbf{w}$ \textbf{logo após cada erro} (linha seguinte já usa o $\mathbf{w}$ novo!). Sem bias, $(0,0)$ trava o AND.
+    \item \textbf{Perceptron vs.\ MLP:} 1 camada \textbf{não} resolve XOR; MLP (camada oculta + ativação não linear) resolve.
+    \item \textbf{Backpropagation:} propaga \textbf{da saída para a entrada}; na ReLU, $z < 0 \Rightarrow \text{ReLU}'(z) = 0$; na Sigmoide, saturação ($y \approx 0$ ou $1$) faz $y(1-y) \approx 0$.
+    \item \textbf{CNN:} ReLU é \textbf{não linear}; Pooling/Flatten/GAP têm \textbf{0 parâmetros}; \texttt{Conv2D} tem $(F\cdot F\cdot C_{\text{in}} + 1)\cdot N_{\text{filtros}}$ parâmetros.
+    \item \textbf{SMOTE / Pipeline:} cria sintéticos da \textbf{minoritária} e aplica balanceamento/scaler \textbf{só no treino} (evita \textit{data leakage}).
+    \item \textbf{Apriori / Random Forest:} \texttt{min\_support} menor gera mais regras; mais árvores no Random Forest reduzem a \textbf{variância}.
+    \item \textbf{K-means:} converge para \textbf{ótimo local}; Cotovelo busca queda marginal e Silhouette busca o \textbf{maior} valor.
+    \item \textbf{A* e Minimax:} no A*, subestimar ainda acha o ótimo; no Minimax, não há probabilidades e a poda corta quando $\beta \le \alpha$.
+\end{enumerate}
+\end{resumobox}
+
+\end{document}
