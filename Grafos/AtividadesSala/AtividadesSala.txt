@@ -59,3 +59,13 @@ Questão 17) Seja G = (v,E) e L(G) um grafo não-direcionado e um grafo de linha
             a) Para que L(G) seja Euleriano, como deve ser G?
             b) Para que L(G) seja hamiltoniano, como deve ser G?
 Questão 18) Seja G= (v,E) um grafo não-direcionado. Cite exemplos de aplicações que podem ser modeladas em G de forma que grafos eulerianos sejam necessários para resolver o problema.
+
+
+Questões de sala ate a P3
+
+Questão 01) Seja G=(v,e) um grafo não-direcionado. Uma face é uma "região" "cercada" por arestas. pensem: como transformar G em outro grfo H considerando de G que as faces serão vértices em H.
+Questão 02) Seja G um grafo planar e F uma das faces de uma representação planar de G, o grau da face F é o número de arestas no passeio fechado que define a região correspondente a F.
+Questão 03) Seja G=(v,e) um grafo não-direcionado reflitam: Como mostrar que um grafo G é não-planar.
+Questão 04) Seja G=(v,e) um grafo planar (não-direcionado) -> Há alguma relação entre os números de vértices e arestas que caracteriza G?
+Questão 05) Seja G=(v,e) um grafo direcionado. Seja (G,w) um grafo ponderado em que w: e->Z+. O grafo possui uma raiz S e uma anti-raiz T. Sua tarefa é transportar as taças do Flamengo de S para T, respeitando o valor da aresta. Como faz este envio?
+Questão 06) Seja um conjunto de N alunos e M professores. Considere que há alguns interesses mútuos entre alunos e professores. Cada aluno só pode ser orientado por um professor, e cada professor so pode orientar um aluno. Observe que alunos podem ficar sem orientadores e professores podem ficar sem alunos. Sua tarefa é maximizar as escolhas. Modele em grafos. Como deve ser o grafo?
