@@ -1,0 +1,877 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% PACOTES E CONFIGURACOES DE COMPILACAO (pdflatex / Overleaf)
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.0cm, right=2.0cm]{geometry}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=navy, urlcolor=slate, citecolor=navy]{hyperref}
+
+% ============================================================
+% PALETA DE CORES
+% ============================================================
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{2C5E8A}
+\definecolor{iceblue}{HTML}{EEF4FA}
+\definecolor{alertred}{HTML}{A61C1C}
+\definecolor{alertbg}{HTML}{FDF2F2}
+\definecolor{okgreen}{HTML}{1B6B3A}
+\definecolor{okbg}{HTML}{EEF8F1}
+\definecolor{graytext}{HTML}{4A5568}
+\definecolor{lightgray}{HTML}{F7FAFC}
+
+% ============================================================
+% ESTILO DE CABECALHO, RODAPE E SECOES
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{graytext}\textbf{Estatística e Probabilidade} --- Guia Técnico P2}
+\fancyhead[R]{\small\color{graytext}Ciência da Computação / Ciência de Dados}
+\fancyfoot[C]{\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}{\thesection}{0.8em}{}[\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{slate}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.6em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% ============================================================
+% CAIXAS DIDATICAS (tcolorbox)
+% ============================================================
+\newtcolorbox{formulabox}[1][]{
+  colback=iceblue,
+  colframe=slate,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{pegadinha}{
+  colback=alertbg,
+  colframe=alertred,
+  fonttitle=\bfseries\small,
+  title={Pegadinhas Comuns de Prova},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{gabaritobox}{
+  colback=okbg,
+  colframe=okgreen,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt
+}
+
+\newtcolorbox{questaobox}[1]{
+  colback=lightgray,
+  colframe=navy,
+  fonttitle=\bfseries,
+  title=#1,
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  breakable
+}
+
+% Coluna tabularx centralizada/esquerda com quebra de linha
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ============================================================
+% INICIO DO DOCUMENTO
+% ============================================================
+\begin{document}
+
+% CAPA / CABECALHO TECNICO
+\begin{tcolorbox}[colback=navy, colframe=navy, arc=4pt, left=14pt, right=14pt, top=14pt, bottom=14pt]
+  {\color{white}\LARGE\bfseries Guia de Estudos e Relatório Técnico Completo --- P2}\\[0.4em]
+  {\color{iceblue}\large Estatística e Probabilidade para Ciência da Computação e Ciência de Dados}\\[0.6em]
+  {\color{white}\small \textbf{Base:} Simulado Oficial da Prova 2 (10 questões) e Tabelas Estatísticas ($Z$ e $t$ de Student)\\
+  \textbf{Método:} 100\% Algébrico (Calculadora Científica)}
+\end{tcolorbox}
+
+\vspace{0.3em}
+
+\begin{tcolorbox}[colback=lightgray, colframe=slate, title=\textbf{Convenções Metodológicas e Rigor de Notação}, fonttitle=\bfseries\small, arc=3pt]
+  \begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+    \item \textbf{Resolução puramente algébrica:} Todas as probabilidades e estatísticas são obtidas por fórmulas fechadas, simetria e complemento, sem uso de cálculo integral, prontas para digitação direta em calculadora científica.
+    \item \textbf{Padrão da Tabela Normal-Padrão ($Z$):} A tabela adotada fornece a área \textbf{do centro ($0$) até $+z$}, isto é, $A(z) = P(0 < Z < z)$, onde cada metade da curva vale exatamente $0{,}5000$.
+    \item \textbf{Padrão da Tabela $t$ de Student:} Cruza os graus de liberdade ($\text{g.l.} = \phi = n - 1$) nas linhas com o nível de significância ($\alpha$) nas colunas. Usa-se $\alpha$ direto em testes unilaterais e $\alpha/2$ em testes bilaterais; em testes unilaterais à esquerda, atribui-se sinal negativo ($-t_c$).
+    \item \textbf{Diferenciação obrigatória de notação:}
+  \end{itemize}
+  \vspace{-0.2em}
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabularx}{\linewidth}{Y c c c}
+      \toprule
+      \textbf{Grandeza} & \textbf{Média} & \textbf{Desvio-Padrão} & \textbf{Proporção} \\
+      \midrule
+      \textbf{Parâmetro Populacional} (fixo, geralmente desconhecido) & $\mu$ & $\sigma$ & $p$ \\
+      \textbf{Estatística / Estimador Amostral} (calculado da amostra) & $\bar{x}$ & $s$ & $\hat{p}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{center}
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% PARTE 1: FUNDAMENTOS TEORICOS, FORMULAS E REGRAS DE CONSULTA
+% ============================================================
+\section{Parte 1: Fundamentos Teóricos, Fórmulas e Regras de Consulta}
+
+% ------------------------------------------------------------
+\subsection{Módulo 1: Distribuição Exponencial}
+
+A \textbf{Distribuição Exponencial} modela o \textbf{tempo de espera} (ou distância) entre ocorrências sucessivas de um processo de Poisson com taxa constante $\lambda$. Exemplos típicos em computação e engenharia incluem o tempo entre requisições em um servidor, o tempo até a falha de um componente de hardware ou o tempo de espera em uma fila de atendimento.
+
+\begin{formulabox}[Fórmulas Fechadas --- Distribuição Exponencial (Zero Cálculo Integral)]
+  \begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Relação entre taxa ($\lambda$) e tempo médio ($\mu$):}
+    \[
+      \lambda = \frac{1}{\mu} \qquad \Longleftrightarrow \qquad \mu = \frac{1}{\lambda}
+    \]
+    \item \textbf{Função acumulada (probabilidade de ocorrer em \emph{até} $x$ unidades de tempo):}
+    \[
+      P(X \le x) = P(X < x) = 1 - e^{-\lambda x}
+    \]
+    \item \textbf{Probabilidade de cauda direita (esperar \emph{mais} do que $x$ unidades de tempo):}
+    \[
+      P(X > x) = 1 - P(X \le x) = e^{-\lambda x}
+    \]
+    \item \textbf{Probabilidade de intervalo (esperar \emph{entre} $a$ e $b$, com $0 \le a < b$):}
+    \begin{align*}
+      P(a < X < b) &= P(X \le b) - P(X \le a) \\
+                   &= (1 - e^{-\lambda b}) - (1 - e^{-\lambda a}) = e^{-\lambda a} - e^{-\lambda b}
+    \end{align*}
+  \end{itemize}
+\end{formulabox}
+
+\textbf{Operação na calculadora científica:} Para calcular $e^{-\lambda x}$, utilize a tecla \texttt{SHIFT} + \texttt{ln} (que ativa $e^{\square}$), abra parênteses e digite o expoente negativo com o sinal de troca de sinal \texttt{(-)}, por exemplo: \texttt{e\textasciicircum((-11/6))}. Como a variável é contínua, $P(X = x) = 0$, portanto os sinais $<$ e $\le$ (bem como $>$ e $\ge$) produzem o mesmo resultado numérico.
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{Confundir $\mu$ com $\lambda$:} Se o enunciado diz ``o tempo médio de espera é de $6$ minutos'', então $\mu = 6$ e a taxa é $\lambda = \frac{1}{6}$ (e \textbf{não} $\lambda = 6$).
+    \item \textbf{Inverter a ordem na subtração do intervalo:} Como $e^{-\lambda x}$ é decrescente e $a < b$, temos $e^{-\lambda a} > e^{-\lambda b}$. A fórmula correta é $e^{-\lambda a} - e^{-\lambda b}$ (limite menor primeiro), garantindo resultado positivo.
+    \item \textbf{Unidades incompatíveis:} $\lambda$ e $x$ devem estar na mesma unidade de tempo (ex.: ambos em minutos ou ambos em horas).
+  \end{itemize}
+\end{pegadinha}
+
+% ------------------------------------------------------------
+\subsection{Módulo 2: Distribuição Normal-Padrão ($Z$)}
+
+Uma variável aleatória contínua $X \sim N(\mu, \sigma^2)$ possui curva em forma de sino, simétrica em torno da média populacional $\mu$ e com dispersão controlada pelo desvio-padrão populacional $\sigma$. Para consultar a tabela única da \textbf{Normal-Padrão} $Z \sim N(0, 1)$, aplicam-se duas transformações algébricas diretas:
+
+\begin{formulabox}[Padronização Direta e Fórmula Inversa]
+  \begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Padronização} (achar probabilidade dado $X$):
+    \[
+      Z = \frac{X - \mu}{\sigma}
+    \]
+    \item \textbf{Fórmula Inversa} (achar $X$ dada uma probabilidade ou percentil):
+    \[
+      X = \mu + z \cdot \sigma
+    \]
+  \end{itemize}
+\end{formulabox}
+
+\subsubsection*{Guia Visual e Textual de Leitura da Tabela $Z$ (Área do Centro $0$ até $+z$)}
+
+Na tabela padrão adotada, cada entrada interna fornece exclusivamente a área $A(z) = P(0 < Z < z)$, variando de $0{,}0000$ (em $z=0$) até $0{,}5000$ (para $z \to +\infty$). Por simetria, $P(-z < Z < 0) = P(0 < Z < z) = A(z)$, e cada metade da curva vale exatamente $0{,}5000$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\footnotesize}]
+  % --- GRAFICO 1: INTERVALO CENTRAL ---
+  \begin{scope}[xshift=0cm]
+    \draw[fill=slate!25, draw=none] plot[domain=-1.3:1.3, samples=60] (\x, {1.5*exp(-0.5*\x*\x)}) -- (1.3,0) -- (-1.3,0) -- cycle;
+    \draw[thick, navy] plot[domain=-2.3:2.3, samples=80] (\x, {1.5*exp(-0.5*\x*\x)});
+    \draw[->] (-2.5,0) -- (2.5,0);
+    \draw[dashed, navy] (0,0) -- (0,1.55);
+    \draw[thick, slate] (-1.3,0) -- (-1.3,{1.5*exp(-0.5*1.3*1.3)});
+    \draw[thick, slate] (1.3,0) -- (1.3,{1.5*exp(-0.5*1.3*1.3)});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (-1.3,0) {$-z$};
+    \node[below] at (1.3,0) {$+z$};
+    \node at (-0.65,0.45) {$\frac{1-\alpha}{2}$};
+    \node at (0.65,0.45) {$\frac{1-\alpha}{2}$};
+    \node[above, font=\footnotesize\bfseries, navy] at (0,1.65) {1) Intervalo Central (IC)};
+    \node[below, align=center, text=graytext] at (0,-0.55) {Dividir confiança por $2$:\\ $A(z) = \dfrac{1-\alpha}{2}$};
+  \end{scope}
+
+  % --- GRAFICO 2: CAUDA DIREITA ---
+  \begin{scope}[xshift=5.8cm]
+    \draw[fill=alertred!30, draw=none] plot[domain=1.1:2.3, samples=40] (\x, {1.5*exp(-0.5*\x*\x)}) -- (2.3,0) -- (1.1,0) -- cycle;
+    \draw[fill=iceblue, draw=none] plot[domain=0:1.1, samples=40] (\x, {1.5*exp(-0.5*\x*\x)}) -- (1.1,0) -- (0,0) -- cycle;
+    \draw[thick, navy] plot[domain=-2.3:2.3, samples=80] (\x, {1.5*exp(-0.5*\x*\x)});
+    \draw[->] (-2.5,0) -- (2.5,0);
+    \draw[dashed, navy] (0,0) -- (0,1.55);
+    \draw[thick, alertred] (1.1,0) -- (1.1,{1.5*exp(-0.5*1.1*1.1)});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1.1,0) {$+z$};
+    \node at (0.52,0.5) {$A(z)$};
+    \node[alertred] at (1.72,0.28) {$p_{\text{cauda}}$};
+    \node[above, font=\footnotesize\bfseries, navy] at (0,1.65) {2) Cauda Direita ($X > x$)};
+    \node[below, align=center, text=graytext] at (0,-0.55) {Subtrair de $0{,}50$:\\ $A(z) = 0{,}50 - p_{\text{cauda}}$ ($z > 0$)};
+  \end{scope}
+
+  % --- GRAFICO 3: CAUDA ESQUERDA ---
+  \begin{scope}[xshift=11.6cm]
+    \draw[fill=alertred!30, draw=none] plot[domain=-2.3:-1.1, samples=40] (\x, {1.5*exp(-0.5*\x*\x)}) -- (-1.1,0) -- (-2.3,0) -- cycle;
+    \draw[fill=iceblue, draw=none] plot[domain=-1.1:0, samples=40] (\x, {1.5*exp(-0.5*\x*\x)}) -- (0,0) -- (-1.1,0) -- cycle;
+    \draw[thick, navy] plot[domain=-2.3:2.3, samples=80] (\x, {1.5*exp(-0.5*\x*\x)});
+    \draw[->] (-2.5,0) -- (2.5,0);
+    \draw[dashed, navy] (0,0) -- (0,1.55);
+    \draw[thick, alertred] (-1.1,0) -- (-1.1,{1.5*exp(-0.5*1.1*1.1)});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (-1.1,0) {$-z$};
+    \node at (-0.52,0.5) {$A(z)$};
+    \node[alertred] at (-1.72,0.28) {$p_{\text{cauda}}$};
+    \node[above, font=\footnotesize\bfseries, navy] at (0,1.65) {3) Cauda Esquerda ($X < x$)};
+    \node[below, align=center, text=graytext] at (0,-0.55) {Subtrair de $0{,}50$:\\ $A(z) = 0{,}50 - p_{\text{cauda}}$ ($z < 0$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Regras operacionais de consulta:}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Intervalo de Confiança Centralizado (ex.: $95\%$ central):} A área $(1-\alpha)$ está dividida igualmente entre os lados esquerdo e direito de $0$. Logo, \textbf{divide-se a confiança por $2$} e procura-se $A(z) = \frac{1-\alpha}{2}$ no miolo da tabela para ler o $z$ positivo (linha + coluna).
+  \item \textbf{Cauda Direita (ex.: ``os $10\%$ maiores valores / maiores notas''):} A área desejada está no extremo direito ($p_{\text{cauda}}$). Como a metade direita vale $0{,}50$, calcula-se a área do centro até $+z$ por \textbf{subtração}: $A(z) = 0{,}50 - p_{\text{cauda}}$. O sinal de $z$ é \textbf{positivo} ($+z$).
+  \item \textbf{Cauda Esquerda (ex.: ``os $14\%$ mais rápidos / menor tempo''):} A área desejada está no extremo esquerdo ($p_{\text{cauda}}$). Por simetria, calcula-se $A(z) = 0{,}50 - p_{\text{cauda}}$, busca-se $A(z)$ no miolo da tabela para obter $|z|$, e atribui-se obrigatoriamente o \textbf{sinal negativo} ($-z$), pois o valor está abaixo da média $\mu$.
+\end{enumerate}
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{``Mais rápidos'' significa \emph{menor} tempo (cauda esquerda, $z < 0$):} É o erro mais clássico da P2. Quem termina uma prova mais rápido gasta \emph{menos} minutos que a média ($\mu = 100$). Esquecer o sinal negativo de $z$ leva a um tempo maior que a média (ex.: $123$ min em vez de $\approx 78{,}4$ min).
+    \item \textbf{Procurar a porcentagem da cauda direto na tabela:} Procurar $0{,}1400$ em vez de $0{,}5000 - 0{,}1400 = 0{,}3600$ gera um escore $z$ completamente errado.
+    \item \textbf{Conversão para tabela acumulada (caso a prova entregue tabela $P(Z \le z)$):} Basta somar $0{,}5000$ à área do centro até $z$, isto é, $P(Z \le z) = 0{,}5000 + A(z)$.
+  \end{itemize}
+\end{pegadinha}
+
+% ------------------------------------------------------------
+\subsection{Módulo 3: Estimação e Intervalo de Confiança para Proporção}
+
+Na inferência estatística, desejamos estimar um \textbf{parâmetro populacional} desconhecido (neste módulo, a proporção populacional $p$) a partir de um \textbf{estimador amostral} ($\hat{p}$, lido ``pê chapéu''), calculado sobre uma amostra aleatória de tamanho $n$ com $x$ sucessos (ocorrências da característica de interesse).
+
+\begin{formulabox}[Estimador Pontual, Margem de Erro e Intervalo de Confiança para $p$]
+  \begin{align*}
+    \text{Proporção amostral (estimador pontual):} \qquad \hat{p} &= \frac{x}{n} \\[0.35em]
+    \text{Margem de erro:} \qquad E &= z_{\alpha/2}\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}} \\[0.35em]
+    \text{Intervalo de Confiança (IC) de nível } (1-\alpha)\text{:} \qquad \text{IC}(p) &= \left[\,\hat{p} - E \;;\; \hat{p} + E\,\right] = \hat{p} \pm E
+  \end{align*}
+\end{formulabox}
+
+Para encontrar $z_{\alpha/2}$ na tabela Normal-Padrão (centro até $+z$), divide-se o nível de confiança $(1-\alpha)$ por $2$ e busca-se essa área no interior da tabela.
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{Usar o percentual populacional histórico em vez de $\hat{p}$ na margem de erro:} Quando o enunciado menciona um valor histórico (ex.: ``18\% das peças da fábrica'') e em seguida informa uma amostra (``50 peças, das quais 11 defeituosas''), a margem de erro do IC amostral usa $\hat{p} = \frac{11}{50} = 0{,}22$, e \textbf{não} $0{,}18$.
+    \item \textbf{Esquecer de converter $\hat{p}$ para forma decimal:} Nunca insira $22$ e $78$ dentro da raiz; use sempre $0{,}22$ e $0{,}78$. Só ao final multiplique $E$ por $100$ para expressar em porcentagem.
+    \item \textbf{Confundir parâmetro com estimador:} A pergunta ``qual valor desconhecido estamos tentando estimar?'' sempre se refere ao \textbf{parâmetro populacional} ($p$ ou $\mu$), nunca à estatística da amostra ($\hat{p}$ ou $\bar{x}$).
+  \end{itemize}
+\end{pegadinha}
+
+% ------------------------------------------------------------
+\subsection{Módulo 4: Determinação do Tamanho da Amostra ($n$)}
+
+Antes de coletar os dados, determina-se o número mínimo de elementos $n$ necessários para garantir uma margem de erro máxima $E$ a um nível de confiança $(1-\alpha)$.
+
+\begin{formulabox}[Fórmulas de Tamanho Mínimo da Amostra]
+  \begin{align*}
+    \textbf{Para estimar a Média Populacional ($\mu$):} \qquad n &= \left(\frac{z_{\alpha/2} \cdot \sigma}{E}\right)^2 \\[0.5em]
+    \textbf{Para estimar a Proporção Populacional ($p$):} \qquad n &= \hat{p}(1 - \hat{p})\left(\frac{z_{\alpha/2}}{E}\right)^2
+  \end{align*}
+  \textbf{Regra Obrigatória de Arredondamento:} Sempre arredondar para o \textbf{inteiro imediatamente superior} (função teto $\lceil n \rceil$), independentemente da parte decimal. Exemplo: $n = 21{,}04 \implies n = 22$; $n = 21{,}64 \implies n = 22$.
+\end{formulabox}
+
+\textbf{Caso conservador (proporção sem estudo piloto):} Se o enunciado pedir o tamanho da amostra para proporção sem informar uma estimativa prévia $\hat{p}$, adota-se o caso de variância máxima $\hat{p} = 0{,}50$, de modo que $\hat{p}(1-\hat{p}) = 0{,}25$.
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{Arredondamento aritmético comum:} Se o cálculo resultar em $21{,}12$, arredondar para $21$ \textbf{viola} o erro máximo permitido $E$. A regra estatística exige sempre arredondar \textbf{para cima} ($22$).
+    \item \textbf{Esquecer o quadrado externo:} Elevar apenas $z_{\alpha/2}$ ou apenas $\sigma$ ao quadrado. O parêntese inteiro $\left(\frac{z_{\alpha/2}\cdot \sigma}{E}\right)$ deve ser elevado ao quadrado.
+    \item \textbf{Unidade de $E$ na proporção:} Se o erro máximo permitido for ``3 pontos percentuais'', use $E = 0{,}03$ na fórmula (nunca $E = 3$).
+  \end{itemize}
+\end{pegadinha}
+
+% ------------------------------------------------------------
+\subsection{Módulo 5: Testes de Hipóteses para a Média (Método da Região Crítica)}
+
+Um teste de hipóteses avalia se a evidência amostral ($\bar{x}$) é forte o suficiente para rejeitar uma afirmação inicial sobre o parâmetro populacional ($\mu = \mu_0$) ao nível de significância $\alpha$ (probabilidade máxima tolerada de cometer o Erro Tipo I, isto é, rejeitar $H_0$ sendo ela verdadeira).
+
+\subsubsection*{1. Formulação das Hipóteses ($H_0$ e $H_1$)}
+A \textbf{Hipótese Nula ($H_0$)} sempre contém o sinal de igualdade ($=$, $\le$ ou $\ge$). A \textbf{Hipótese Alternativa ($H_1$)} traduz a suspeita ou alegação do pesquisador e define o lado da \textbf{Região de Rejeição (RR)}:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{2.7cm} C{1.9cm} C{1.9cm} Y L{3.2cm}}
+  \toprule
+  \textbf{Tipo de Teste} & \textbf{$H_0$} & \textbf{$H_1$} & \textbf{Palavras-chave} & \textbf{Região de Rejeição} \\
+  \midrule
+  \textbf{Bilateral} & $\mu = \mu_0$ & $\mu \neq \mu_0$ & ``diferente'', ``alterou'', ``mudou'' & $|T| > t_{\alpha/2}$ (2 caudas) \\
+  \textbf{Unilateral à Esquerda} & $\mu \ge \mu_0$ & $\mu < \mu_0$ & ``diminuiu'', ``menor'', ``abaixo'', ``reduziu'' & $T < -t_{\alpha}$ (cauda esq.) \\
+  \textbf{Unilateral à Direita} & $\mu \le \mu_0$ & $\mu > \mu_0$ & ``aumentou'', ``maior'', ``acima'', ``superou'' & $T > +t_{\alpha}$ (cauda dir.) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection*{2. Escolha da Estatística de Teste ($Z$ vs. $T$)}
+
+\begin{formulabox}[Critério de Escolha: Estatística $Z$ ou Estatística $T$?]
+  \begin{itemize}[leftmargin=1.4em, itemsep=4pt]
+    \item \textbf{Desvio-padrão populacional $\sigma$ CONHECIDO} $\implies$ Distribuição \textbf{Normal-Padrão ($Z$)}:
+    \[
+      Z_{\text{calc}} = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+    \]
+    \item \textbf{Desvio-padrão populacional $\sigma$ DESCONHECIDO (fornecido o desvio amostral $s$)} $\implies$ Distribuição \textbf{$t$ de Student} com $\text{g.l.} = n - 1$:
+    \[
+      T_{\text{calc}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+    \]
+  \end{itemize}
+\end{formulabox}
+
+\subsubsection*{3. Consulta à Tabela $t$ de Student e Regra de Decisão}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item Calcule os graus de liberdade: $\text{g.l.} = \phi = n - 1$.
+  \item Localize a linha correspondente a $\text{g.l.} = n - 1$ na tabela $t$.
+  \item Escolha a coluna correta:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+      \item \textbf{Teste Unilateral (esquerda ou direita):} use diretamente a coluna de $\alpha$.
+      \item \textbf{Teste Bilateral:} divida $\alpha$ por $2$ e use a coluna de $\alpha/2$.
+    \end{itemize}
+  \item Atribua o sinal do valor crítico $t_c$:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+      \item Unilateral à direita: $+t_c$. \quad Unilateral à esquerda: $-t_c$. \quad Bilateral: $\pm t_c$.
+    \end{itemize}
+  \item \textbf{Regra de Decisão:}
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+      \item Se $T_{\text{calc}}$ cair na \textbf{Região de Rejeição (RR)} $\implies$ \textbf{Rejeitamos $H_0$} (há evidência estatística a favor de $H_1$).
+      \item Se $T_{\text{calc}}$ cair na \textbf{Região de Aceitação (RA)} $\implies$ \textbf{Não rejeitamos $H_0$} (não há evidência suficiente contra $H_0$).
+    \end{itemize}
+\end{enumerate}
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{Inverter o sinal no teste unilateral à esquerda:} A tabela $t$ só lista valores positivos. No teste com $H_1: \mu < \mu_0$, você \textbf{deve} colocar o sinal negativo manualmente ($t_c < 0$). Além disso, lembre-se da reta real negativa: $-4{,}000 < -2{,}249$, logo $-4{,}000$ está \emph{mais à esquerda} (dentro da região de rejeição!).
+    \item \textbf{Usar $n$ em vez de $n - 1$ nos graus de liberdade:} Para $n = 16$, os graus de liberdade são $\text{g.l.} = 15$, nunca $16$.
+    \item \textbf{Dividir $\alpha$ por $2$ em teste unilateral:} Só se divide $\alpha$ por $2$ em testes \textbf{bilaterais} ($H_1: \mu \neq \mu_0$).
+    \item \textbf{Colocar igualdade em $H_1$:} A igualdade ($=$, $\le$, $\ge$) pertence \textbf{exclusivamente} a $H_0$.
+  \end{itemize}
+\end{pegadinha}
+
+% ------------------------------------------------------------
+\subsection{Módulo 6: Regressão Linear Simples}
+
+A \textbf{Regressão Linear Simples} modela a relação linear entre uma variável explicativa/independente ($x$) e uma variável resposta/dependente ($y$) por meio de uma reta ajustada (método dos mínimos quadrados):
+
+\begin{formulabox}[Equação da Reta Ajustada e Previsão Pontual]
+  \[
+    \hat{y} = b_0 + b_1 x
+  \]
+  \begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+    \item \textbf{Intercepto ($b_0$):} Valor estimado de $\hat{y}$ quando $x = 0$ (ponto onde a reta corta o eixo vertical).
+    \item \textbf{Coeficiente angular / Inclinação ($b_1$):} Variação média estimada em $\hat{y}$ para cada aumento de $1$ unidade em $x$. Se $b_1 > 0$, a relação é crescente (positiva); se $b_1 < 0$, é decrescente (negativa).
+    \item \textbf{Previsão pontual:} Para estimar $y$ em um valor específico $x_0$, basta substituir $x = x_0$ na equação, respeitando a prioridade da multiplicação antes da soma: $\hat{y} = b_0 + (b_1 \times x_0)$.
+  \end{itemize}
+\end{formulabox}
+
+\begin{pegadinha}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+    \item \textbf{Trocar $b_0$ por $b_1$:} Em notações de calculadora ou softwares, às vezes escreve-se $\hat{y} = a + bx$ ou $\hat{y} = b_1 x + b_0$. Sempre identifique qual número multiplica $x$ (inclinação) e qual termo está isolado (intercepto).
+    \item \textbf{Somar $b_0 + b_1$ antes de multiplicar por $x$:} Erro clássico de precedência aritmética. Calcule primeiro $b_1 \times x$ e só depois some $b_0$.
+    \item \textbf{Confundir vírgula decimal com separador de milhar:} Em provas em português, $1{,}400$ significa $1{,}4$ (um inteiro e quatro décimos), e \textbf{não} mil e quatrocentos.
+  \end{itemize}
+\end{pegadinha}
+
+\newpage
+
+% ============================================================
+% PARTE 2: FORMULARIO RESUMO E MAPA DE DECISAO RAPIDA
+% ============================================================
+\section{Parte 2: Formulário Resumo e Mapa de Decisão Rápida}
+
+\subsection{Tabela Consolidada de Decisão Rápida}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{2.3cm} L{3.4cm} L{4.2cm} Y}
+  \toprule
+  \rowcolor{navy}
+  \textcolor{white}{\textbf{Tópico}} &
+  \textcolor{white}{\textbf{Quando usar (palavras-chave)}} &
+  \textcolor{white}{\textbf{Fórmula Principal}} &
+  \textcolor{white}{\textbf{Regra de Consulta na Tabela}} \\
+  \midrule
+  \textbf{1. Exponencial} &
+  ``tempo de espera'', ``tempo entre eventos'', ``distribuição exponencial'', ``tempo médio $\mu$'' &
+  $\lambda = \dfrac{1}{\mu}$; \quad $P(X \le x) = 1 - e^{-\lambda x}$; \newline $P(a < X < b) = e^{-\lambda a} - e^{-\lambda b}$ &
+  \textbf{Não usa tabela.} Cálculo direto na calculadora científica usando $e^{x}$. \\
+  \rowcolor{lightgray}
+  \textbf{2. Normal ($Z$)} &
+  ``distribuição normal'', ``média $\mu$ e desvio $\sigma$'', ``$X\%$ mais rápidos / maiores'', ``tempo máximo'' &
+  $Z = \dfrac{X - \mu}{\sigma}$ \newline $X = \mu + z\sigma$ &
+  Tabela $0 \to +z$: \textbf{Cauda} $\Rightarrow A(z) = 0{,}50 - p_{\text{cauda}}$. Cauda esq. $\Rightarrow -z$; cauda dir. $\Rightarrow +z$. \\
+  \textbf{3. IC Proporção} &
+  ``$x$ de $n$ peças/pessoas'', ``margem de erro $E$'', ``nível de confiança'', ``proporção'' &
+  $\hat{p} = \dfrac{x}{n}$; \quad $E = z_{\alpha/2}\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n}}$ \newline $\text{IC} = \hat{p} \pm E$ &
+  Tabela $0 \to +z$: \textbf{Centralizado} $\Rightarrow$ divida a confiança por $2$: $A(z) = \dfrac{1-\alpha}{2}$. \\
+  \rowcolor{lightgray}
+  \textbf{4. Tamanho da Amostra ($n$)} &
+  ``tamanho mínimo da amostra'', ``erro máximo permitido $E$'', ``confiança de $X\%$'' &
+  Média: $n = \left(\dfrac{z_{\alpha/2}\cdot \sigma}{E}\right)^2$ \newline Prop.: $n = \hat{p}(1-\hat{p})\left(\dfrac{z_{\alpha/2}}{E}\right)^2$ &
+  Tabela $0 \to +z$: $A(z) = \dfrac{1-\alpha}{2}$. \textbf{Sempre arredondar $n$ para cima ($\lceil n \rceil$).} \\
+  \textbf{5. Teste de Hipóteses ($\mu$)} &
+  ``testar afirmação'', ``diminuiu / aumentou / diferente'', ``significância $\alpha$'', ``desvio amostral $s$'' &
+  $\sigma$ conhecido: $Z = \dfrac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}$ \newline $\sigma$ desc. ($s$): $T = \dfrac{\bar{x}-\mu_0}{s/\sqrt{n}}$ &
+  Tabela $t$ ($\text{g.l.} = n - 1$): Unilateral $\Rightarrow$ coluna $\alpha$; Bilateral $\Rightarrow$ coluna $\alpha/2$. Esq. $\Rightarrow -t_c$. \\
+  \rowcolor{lightgray}
+  \textbf{6. Regressão Linear} &
+  ``equação de regressão'', ``$\hat{y} = b_0 + b_1 x$'', ``valor estimado / previsto para $x = \dots$'' &
+  $\hat{y} = b_0 + b_1 x$ &
+  \textbf{Não usa tabela.} Substituir $x$, multiplicar primeiro ($b_1 \cdot x$) e somar $b_0$. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Valores Críticos de $Z$ Mais Recorrentes (Intervalos de Confiança e Amostra)}
+
+Na tabela Normal-Padrão com área do centro ($0$) até $+z$, para qualquer nível de confiança $(1-\alpha)$, buscamos a área $A(z) = \frac{1-\alpha}{2}$ no interior da tabela:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabularx}{\textwidth}{C{2.5cm} C{1.3cm} C{3.1cm} Y C{2.7cm}}
+  \toprule
+  \rowcolor{slate}
+  \textcolor{white}{\textbf{Confiança ($1-\alpha$)}} &
+  \textcolor{white}{\textbf{$\alpha$}} &
+  \textcolor{white}{\textbf{Área $A(z) = \frac{1-\alpha}{2}$}} &
+  \textcolor{white}{\textbf{Localização na Tabela ($0 \to +z$)}} &
+  \textcolor{white}{\textbf{Valor Crítico $z_{\alpha/2}$}} \\
+  \midrule
+  $90\%$ ($0{,}90$) & $0{,}10$ & $\dfrac{0{,}90}{2} = 0{,}4500$ & Entre $1{,}64$ ($0{,}4495$) e $1{,}65$ ($0{,}4505$) & $\mathbf{1{,}645}$ \\
+  \rowcolor{lightgray}
+  $93\%$ ($0{,}93$) & $0{,}07$ & $\dfrac{0{,}93}{2} = 0{,}4650$ & Entre $1{,}81$ ($0{,}4649$) e $1{,}82$ ($0{,}4656$) & $\mathbf{1{,}812}$ {\scriptsize (ou $1{,}81$)} \\
+  $95\%$ ($0{,}95$) & $0{,}05$ & $\dfrac{0{,}95}{2} = 0{,}4750$ & Exato na linha $1{,}9$, coluna $0{,}06$ & $\mathbf{1{,}960}$ \\
+  \rowcolor{lightgray}
+  $98\%$ ($0{,}98$) & $0{,}02$ & $\dfrac{0{,}98}{2} = 0{,}4900$ & Entre $2{,}32$ ($0{,}4898$) e $2{,}33$ ($0{,}4901$) & $\mathbf{2{,}326}$ {\scriptsize (ou $2{,}33$)} \\
+  $99\%$ ($0{,}99$) & $0{,}01$ & $\dfrac{0{,}99}{2} = 0{,}4950$ & Entre $2{,}57$ ($0{,}4949$) e $2{,}58$ ($0{,}4951$) & $\mathbf{2{,}576}$ {\scriptsize (ou $2{,}58$)} \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+
+% ============================================================
+% PARTE 3: RESOLUCAO PASSO A PASSO DAS 10 QUESTOES
+% ============================================================
+\section{Parte 3: Resolução Passo a Passo das Questões do Simulado}
+
+% ------------------------------------------------------------
+% QUESTAO 01
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 01 --- Identificação de Parâmetro vs. Estimador}
+  \textbf{1. Enunciado resumido e dados extraídos:} Em uma fábrica, cita-se que $18\%$ das peças são defeituosas. Retirou-se uma amostra de $n = 50$ peças, das quais $x = 11$ apresentaram defeito. Pergunta-se: \emph{qual é o valor desconhecido que estamos tentando estimar?}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Variável de interesse: presença ou ausência de defeito (variável qualitativa binária / sucesso-fracasso).
+    \item Tamanho da amostra: $n = 50$; número de ocorrências: $x = 11$; estimador amostral: $\hat{p} = \frac{11}{50} = 0{,}22$.
+    \item Parâmetro desconhecido alvo da inferência: proporção populacional $p$.
+  \end{itemize}
+
+  \textbf{2. Conceito escolhido e justificativa:} Em inferência estatística, o objetivo de coletar uma amostra é estimar um \textbf{parâmetro populacional}. Como estamos contando a fração de itens com determinada característica (peças defeituosas), o parâmetro de interesse é a \textbf{proporção populacional ($p$)}.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item \emph{Descarte de pegadinhas:} Não há medida numérica contínua (descarta média $\mu$ e desvio-padrão $\sigma$), e nunca tentamos ``estimar'' uma estatística amostral (descarta variância amostral $s^2$, pois estatísticas amostrais são calculadas diretamente da amostra, não estimadas).
+  \end{itemize}
+
+  \textbf{3. Desenvolvimento algébrico:} Questão puramente conceitual (não requer conta).
+
+  \textbf{4. Consulta à tabela:} Não aplicável.
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa B) A proporção populacional ($p$).}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 02
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 02 --- Margem de Erro ($E$) para a Proporção}
+  \textbf{1. Enunciado resumido e dados extraídos:} Das $n = 50$ peças analisadas, $x = 11$ apresentaram defeito. Com nível de confiança de $93\%$, calcule a margem de erro ($E$) para a proporção.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item $n = 50$, \quad $x = 11$, \quad $1 - \alpha = 0{,}93$ ($\alpha = 0{,}07$).
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Trata-se de margem de erro de um Intervalo de Confiança para proporção:
+  \[
+    \hat{p} = \frac{x}{n}, \qquad E = z_{\alpha/2}\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+  \]
+  \emph{Pegadinha descartada:} Ignora-se o valor $18\%$ mencionado na Questão 01; para a margem de erro construída a partir da amostra, usa-se obrigatoriamente o estimador amostral $\hat{p} = \frac{11}{50}$.
+
+  \textbf{3. Consulta detalhada à tabela Normal-Padrão ($Z$, centro $0$ até $+z$):}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Intervalo de confiança centralizado $\implies$ dividir a confiança por $2$:
+    \[
+      A(z) = \frac{1 - \alpha}{2} = \frac{0{,}93}{2} = 0{,}4650
+    \]
+    \item No miolo da tabela ($0 \to +z$), $0{,}4650$ situa-se entre:
+      \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item Linha \texttt{1,8}, coluna \texttt{0,01} ($z = 1{,}81$) $\longrightarrow$ área $= 0{,}4649$.
+        \item Linha \texttt{1,8}, coluna \texttt{0,02} ($z = 1{,}82$) $\longrightarrow$ área $= 0{,}4656$.
+      \end{itemize}
+    \item Por interpolação (ou precisão de 3 casas): $z_{\alpha/2} \approx +1{,}812$ (usando $1{,}81$ direto da tabela, o valor final difere apenas em $0{,}02$ p.p., mantendo a mesma alternativa). Sinal: \textbf{positivo}.
+  \end{itemize}
+
+  \textbf{4. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    \hat{p} &= \frac{11}{50} = 0{,}22 \qquad \Longrightarrow \qquad 1 - \hat{p} = 1 - 0{,}22 = 0{,}78 \\
+    \hat{p}(1 - \hat{p}) &= 0{,}22 \times 0{,}78 = 0{,}1716 \\
+    \frac{\hat{p}(1 - \hat{p})}{n} &= \frac{0{,}1716}{50} = 0{,}003432 \\
+    \sqrt{0{,}003432} &\approx 0{,}058583 \\
+    E &= 1{,}812 \times 0{,}058583 \approx 0{,}10615 \approx 10{,}62\%
+  \end{align*}
+  {\small \emph{Nota:} Com $z = 1{,}81$ sem interpolar, obtém-se $E = 1{,}81 \times 0{,}058583 \approx 0{,}10604 = 10{,}60\%$, confirmando inequivocamente a alternativa C.}
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa C) 10,62\%.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 03
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 03 --- Formulação das Hipóteses Nula e Alternativa}
+  \textbf{1. Enunciado resumido e dados extraídos:} A média de acidentes de trabalho nas empresas é de $\mu_0 = 50$ homens/hora. Um pesquisador acredita que essa média \textbf{diminuiu}. Retirou-se uma amostra de $n = 16$ empresas com média amostral $\bar{x} = 40$ homens/hora. Quais são $H_0$ e $H_1$?
+
+  \textbf{2. Regra escolhida e justificativa:}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item A afirmação que o pesquisador quer provar (``a média \textbf{diminuiu}'') vai para a \textbf{hipótese alternativa ($H_1$)} com desigualdade estrita: $H_1: \mu < 50$ (teste unilateral à esquerda).
+    \item A \textbf{hipótese nula ($H_0$)} é o complemento lógico de $H_1$ e obrigatoriamente carrega o sinal de igualdade: $H_0: \mu \ge 50$.
+    \item \emph{Pegadinhas descartadas:} A alternativa A ($H_1: \mu \neq 50$) descreve um teste bilateral; a B ($H_1: \mu > 50$) testa aumento; a D coloca o sinal de igualdade em $H_1$, o que é metodologicamente inválido.
+  \end{itemize}
+
+  \textbf{3. Desenvolvimento algébrico:} Não requer cálculo numérico.
+
+  \textbf{4. Consulta à tabela:} Não aplicável.
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa C) $H_0: \mu \ge 50$ e $H_1: \mu < 50$.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 04
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 04 --- Cálculo da Estatística de Teste $T$}
+  \textbf{1. Enunciado resumido e dados extraídos:} Usando os dados da Questão 03, sabendo que o desvio-padrão amostral é $s = 10$, determine a estatística de teste $T$.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item $\mu_0 = 50$, \quad $\bar{x} = 40$, \quad $s = 10$, \quad $n = 16$.
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Como o desvio-padrão populacional $\sigma$ é desconhecido e conhecemos apenas o desvio-padrão \textbf{amostral} $s = 10$, utilizamos a estatística $T$ de Student:
+  \[
+    T_{\text{calc}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+  \]
+  \emph{Pegadinha descartada:} Inverter a subtração no numerador ($\mu_0 - \bar{x}$) trocaria o sinal para $+4{,}000$ (alternativa D). Sempre fazemos $(\text{amostra} - \text{hipótese}) = \bar{x} - \mu_0$.
+
+  \textbf{3. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    \text{Numerador:} &\quad \bar{x} - \mu_0 = 40 - 50 = -10 \\
+    \text{Raiz de } n\text{:} &\quad \sqrt{16} = 4 \\
+    \text{Denominador (erro-padrão):} &\quad \frac{s}{\sqrt{n}} = \frac{10}{4} = 2{,}5 \\
+    \text{Estatística de teste:} &\quad T_{\text{calc}} = \frac{-10}{2{,}5} = -4{,}000
+  \end{align*}
+
+  \textbf{4. Consulta à tabela:} Não aplicável nesta etapa (apenas cálculo da estatística observada).
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa B) $-4{,}000$.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 05
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 05 --- Valor Crítico da Distribuição $t$ de Student}
+  \textbf{1. Enunciado resumido e dados extraídos:} Nível de significância $\alpha = 2\% = 0{,}02$, graus de liberdade $\text{g.l.} = n - 1 = 16 - 1 = 15$, teste \textbf{unilateral à esquerda}. Determine o valor crítico $t_c$.
+
+  \textbf{2. Regra escolhida e justificativa:} Por ser um teste \textbf{unilateral}, a área de rejeição $\alpha = 2\%$ concentra-se integralmente em uma única cauda (não dividimos $\alpha$ por $2$). Por ser à \textbf{esquerda} ($H_1: \mu < 50$), o valor crítico recebe sinal \textbf{negativo} ($-t_{\alpha;\,\text{g.l.}}$).
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item \emph{Pegadinhas descartadas:} $-1{,}753$ (alternativa B) corresponde a $\alpha = 5\%$ (e não $2\%$); $2{,}602$ (alternativa D) corresponde a $\alpha = 1\%$ com sinal positivo; $0{,}249$ (alternativa C) é um distrator sem significado crítico.
+  \end{itemize}
+
+  \textbf{3. Desenvolvimento algébrico:}
+  \[
+    \text{g.l.} = \phi = n - 1 = 16 - 1 = 15, \qquad \alpha_{\text{unilateral}} = 0{,}02
+  \]
+
+  \textbf{4. Consulta detalhada à tabela $t$ de Student:}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item \textbf{Linha:} $\phi = \text{g.l.} = 15$.
+    \item \textbf{Coluna:} $\alpha = 2\%$ (unicaudal).
+    \item \emph{Observação sobre a tabela anexada em aula (\texttt{Tabela t-student.pdf}):} Essa tabela lista as colunas $25\%$, $10\%$, $5\%$, $2{,}5\%$, $1\%$ e $0{,}5\%$. Na linha $\phi = 15$:
+      \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item Para $\alpha = 2{,}5\%$ $\longrightarrow$ $t = 2{,}1315$.
+        \item Para $\alpha = 1\%$ $\longrightarrow$ $t = 2{,}6025$.
+      \end{itemize}
+      Logo, para $\alpha = 2\%$ (entre $2{,}5\%$ e $1\%$), o valor absoluto está entre $2{,}1315$ e $2{,}6025$, sendo exatamente $t_{0{,}02;\,15} = 2{,}2485 \approx 2{,}249$.
+    \item \textbf{Sinal:} Como o teste é unilateral à esquerda, aplicamos o sinal negativo $\implies t_c = -2{,}249$.
+  \end{itemize}
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa A) $-2{,}249$.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 06
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 06 --- Regra de Decisão do Teste de Hipóteses}
+  \textbf{1. Enunciado resumido e dados extraídos:} Com base nas Questões 03, 04 e 05 ($\alpha = 2\%$, teste unilateral à esquerda), qual é a decisão correta?
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Hipóteses: $H_0: \mu \ge 50$ vs. $H_1: \mu < 50$.
+    \item Estatística calculada (Q04): $T_{\text{calc}} = -4{,}000$.
+    \item Valor crítico (Q05): $t_c = -2{,}249$.
+  \end{itemize}
+
+  \textbf{2. Regra de decisão e justificativa:} No teste unilateral à esquerda, a Região de Rejeição (RR) é formada por todos os valores estritamente menores que o valor crítico:
+  \[
+    \text{RR}: \; T_{\text{calc}} < -2{,}249 \qquad \text{e} \qquad \text{RA}: \; T_{\text{calc}} \ge -2{,}249
+  \]
+
+  \textbf{3. Comparação algébrica e visualização na reta:}
+  \[
+    -4{,}000 < -2{,}249 \quad \Longrightarrow \quad T_{\text{calc}} \in \text{Região de Rejeição (RR)}
+  \]
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9, every node/.style={font=\footnotesize}]
+    \draw[fill=alertred!30, draw=none] plot[domain=-2.8:-1.2, samples=40] (\x, {1.3*exp(-0.5*\x*\x)}) -- (-1.2,0) -- (-2.8,0) -- cycle;
+    \draw[thick, navy] plot[domain=-2.8:2.8, samples=80] (\x, {1.3*exp(-0.5*\x*\x)});
+    \draw[->] (-3.1,0) -- (3.1,0);
+    \draw[dashed, navy] (0,0) -- (0,1.35);
+    \draw[thick, alertred] (-1.2,0) -- (-1.2,{1.3*exp(-0.5*1.2*1.2)});
+    \fill[alertred] (-2.25,0) circle (2.5pt);
+    \node[below] at (0,0) {$0$};
+    \node[below, alertred] at (-1.2,0) {$t_c = -2{,}249$};
+    \node[above, alertred, font=\footnotesize\bfseries] at (-2.35,0.22) {$T = -4{,}000$ (RR)};
+    \node[navy] at (0.7,0.5) {RA ($98\%$)};
+  \end{tikzpicture}
+  \end{center}
+
+  \textbf{4. Consulta à tabela:} Já realizada na Questão 05 ($t_c = -2{,}249$).
+
+  \textbf{5. Conclusão e alternativa correta:} Como $T_{\text{calc}} = -4{,}000$ está na Região de Rejeição, rejeitamos $H_0$ ao nível de $2\%$ (há evidência estatística de que a média de acidentes diminuiu).
+  \begin{gabaritobox}
+    \textbf{Alternativa B) $T = -4{,}000$. Rejeitamos $H_0$, pois o valor está na região de rejeição.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 07
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 07 --- Tamanho Mínimo da Amostra ($n$) para a Média}
+  \textbf{1. Enunciado resumido e dados extraídos:} Uma empresa deseja estimar a média de determinado produto com desvio-padrão populacional $\sigma = 10$ unidades, erro máximo permitido $E = 5$ unidades e nível de confiança de $98\%$. Determine o tamanho mínimo da amostra ($n$).
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item $\sigma = 10$, \quad $E = 5$, \quad $1 - \alpha = 0{,}98$ ($\alpha = 0{,}02$).
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Como queremos o tamanho mínimo da amostra para estimar a \textbf{média populacional ($\mu$)} com $\sigma$ conhecido:
+  \[
+    n = \left(\frac{z_{\alpha/2} \cdot \sigma}{E}\right)^2
+  \]
+  \emph{Pegadinha descartada:} Não usar a fórmula de proporção e não arredondar $21{,}64$ para baixo.
+
+  \textbf{3. Consulta detalhada à tabela Normal-Padrão ($Z$, centro $0$ até $+z$):}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Confiança centralizada de $98\%$ $\implies$ dividir por $2$:
+    \[
+      A(z) = \frac{1 - \alpha}{2} = \frac{0{,}98}{2} = 0{,}4900
+    \]
+    \item No miolo da tabela ($0 \to +z$), $0{,}4900$ situa-se entre:
+      \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item Linha \texttt{2,3}, coluna \texttt{0,02} ($z = 2{,}32$) $\longrightarrow$ área $= 0{,}4898$.
+        \item Linha \texttt{2,3}, coluna \texttt{0,03} ($z = 2{,}33$) $\longrightarrow$ área $= 0{,}4901$.
+      \end{itemize}
+    \item Valor interpolado/exato: $z_{\alpha/2} = +2{,}326$ (usando o valor mais próximo $2{,}33$, o inteiro final permanece idêntico). Sinal: \textbf{positivo}.
+  \end{itemize}
+
+  \textbf{4. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    z_{\alpha/2} \cdot \sigma &= 2{,}326 \times 10 = 23{,}26 \\
+    \frac{z_{\alpha/2} \cdot \sigma}{E} &= \frac{23{,}26}{5} = 4{,}652 \\
+    n &= (4{,}652)^2 = 21{,}6411 \xrightarrow{\text{arredondar p/ cima}} n = 22
+  \end{align*}
+  {\small \emph{Verificação com $z = 2{,}33$:} $n = \left(\frac{2{,}33 \times 10}{5}\right)^2 = (4{,}66)^2 = 21{,}7156 \implies n = 22$.}
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa C) 22.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 08
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 08 --- Probabilidade em Intervalo na Distribuição Exponencial}
+  \textbf{1. Enunciado resumido e dados extraídos:} O tempo de espera $X$ segue distribuição exponencial com tempo médio $\mu = 6$ minutos. Determine a probabilidade de um aluno esperar entre $a = 6$ e $b = 11$ minutos.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item $\mu = 6$ min $\implies$ taxa $\lambda = \frac{1}{\mu} = \frac{1}{6}\text{ min}^{-1}$.
+    \item Limites do intervalo: $a = 6$ min e $b = 11$ min.
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Usando a fórmula fechada de intervalo da Distribuição Exponencial (sem cálculo integral):
+  \[
+    P(a < X < b) = e^{-\lambda a} - e^{-\lambda b}
+  \]
+  \emph{Pegadinha descartada:} Usar $\lambda = 6$ em vez de $\lambda = \frac{1}{6}$, ou calcular apenas $P(X \le 6) = 0{,}632$ (alternativa D) ou $P(X > 6) = 0{,}368$ (alternativa C).
+
+  \textbf{3. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    \lambda a &= \frac{1}{6} \times 6 = 1 \qquad \Longrightarrow \qquad e^{-\lambda a} = e^{-1} \approx 0{,}36788 \\
+    \lambda b &= \frac{1}{6} \times 11 = \frac{11}{6} \approx 1{,}83333 \qquad \Longrightarrow \qquad e^{-\lambda b} = e^{-11/6} \approx 0{,}15988 \\
+    P(6 < X < 11) &= 0{,}36788 - 0{,}15988 = 0{,}20800 \approx 0{,}208 \text{ (ou } 20{,}8\%)
+  \end{align*}
+
+  \textbf{4. Consulta à tabela:} Não aplicável (cálculo direto na calculadora científica).
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa B) $0{,}208$.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 09
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 09 --- Problema Inverso na Normal (Percentil / Cauda Esquerda)}
+  \textbf{1. Enunciado resumido e dados extraídos:} O tempo de realização de uma prova segue distribuição normal com média $\mu = 100$ minutos e desvio-padrão $\sigma = 20$ minutos. Apenas os $14\%$ dos alunos \textbf{mais rápidos} receberão certificado. Determine o tempo máximo aproximado $X$ para ganhar o certificado.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item $\mu = 100$ min, \quad $\sigma = 20$ min, \quad $p_{\text{cauda esquerda}} = 14\% = 0{,}1400$.
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Como foi dada a probabilidade ($14\%$) e pede-se o valor original $X$ em minutos, utilizamos a \textbf{fórmula inversa da Normal}:
+  \[
+    X = \mu + z \cdot \sigma
+  \]
+  \emph{Pegadinha descartada:} Os alunos ``mais rápidos'' são os que gastam \textbf{menos tempo}, portanto ocupam a \textbf{cauda esquerda} da curva ($X < \mu$, o que obriga $z < 0$). Quem usar $z > 0$ encontrará $100 + (1{,}08 \times 20) = 121{,}6 \approx 123$ minutos (alternativa D, distrator clássico).
+
+  \textbf{3. Consulta detalhada à tabela Normal-Padrão ($Z$, centro $0$ até $+z$):}
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Como $14\%$ ($0{,}1400$) é a área da cauda esquerda e toda a metade esquerda vale $0{,}5000$, a área \textbf{do centro ($0$) até $-z$} é obtida por subtração:
+    \[
+      A(z) = 0{,}5000 - 0{,}1400 = 0{,}3600
+    \]
+    \item Buscando $0{,}3600$ no miolo da tabela ($0 \to +z$):
+      \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item Linha \texttt{1,0}, coluna \texttt{0,08} ($|z| = 1{,}08$) $\longrightarrow$ área $= 0{,}3599$ (diferença de apenas $0{,}0001$).
+        \item Linha \texttt{1,0}, coluna \texttt{0,09} ($|z| = 1{,}09$) $\longrightarrow$ área $= 0{,}3621$.
+      \end{itemize}
+    \item \textbf{Sinal:} Como estamos na cauda esquerda (abaixo da média), atribuímos sinal negativo: $z = -1{,}08$.
+  \end{itemize}
+
+  \textbf{4. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    z \cdot \sigma &= (-1{,}08) \times 20 = -21{,}6 \\
+    X &= \mu + z \cdot \sigma = 100 + (-21{,}6) = 78{,}4 \text{ minutos}
+  \end{align*}
+  Entre as alternativas disponíveis ($80$, $88$, $76$ e $123$ minutos), o valor mais próximo de $78{,}4$ minutos é \textbf{$80$ minutos} (distância de $1{,}6$ min, contra $2{,}4$ min até $76$).
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa A) 80 minutos.}\\[0.2em]
+    {\small \emph{Alerta de revisão do simulado:} No PDF do simulado, o cabeçalho do gabarito da Q09 contém um erro de digitação dizendo ``Alternativa D'', mas o próprio texto explicativo logo em seguida calcula $X = 78{,}4$ min e conclui corretamente: \emph{``A alternativa mais próxima é 80 minutos (A)''}.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ------------------------------------------------------------
+% QUESTAO 10
+% ------------------------------------------------------------
+\begin{questaobox}{Questão 10 --- Previsão Pontual por Regressão Linear Simples}
+  \textbf{1. Enunciado resumido e dados extraídos:} A relação entre temperatura ($x$, em $^{\circ}\text{C}$) e potência do efeito de um medicamento ($y$) foi ajustada pela equação:
+  \[
+    \hat{y} = 1{,}400 + 6{,}433x
+  \]
+  Calcule a potência estimada $\hat{y}$ para $x = 67^{\circ}\text{C}$.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item Intercepto: $b_0 = 1{,}400$; \quad Inclinação: $b_1 = 6{,}433$; \quad Valor de entrada: $x = 67$.
+  \end{itemize}
+
+  \textbf{2. Fórmula escolhida e justificativa:} Substituição direta na reta de regressão ajustada $\hat{y} = b_0 + b_1 x$.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item \emph{Pegadinha descartada:} A alternativa B ($431{,}411$) resulta de somar apenas $0{,}400$ ou errar o transporte na soma final; nunca some $1{,}400 + 6{,}433$ antes de multiplicar por $67$.
+  \end{itemize}
+
+  \textbf{3. Desenvolvimento algébrico intermediário (calculadora científica):}
+  \begin{align*}
+    \text{Multiplicação:} &\quad 6{,}433 \times 67 = 431{,}011 \\
+    \text{Soma do intercepto:} &\quad \hat{y} = 1{,}400 + 431{,}011 = 432{,}411
+  \end{align*}
+
+  \textbf{4. Consulta à tabela:} Não aplicável.
+
+  \textbf{5. Conclusão e alternativa correta:}
+  \begin{gabaritobox}
+    \textbf{Alternativa A) $432{,}411$.}
+  \end{gabaritobox}
+\end{questaobox}
+
+% ============================================================
+% QUADRO RESUMO DO GABARITO FINAL
+% ============================================================
+\subsection*{Quadro Resumo do Gabarito Consolidado}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{cccccccccc}
+  \toprule
+  \rowcolor{navy}
+  \textcolor{white}{\textbf{Q01}} & \textcolor{white}{\textbf{Q02}} & \textcolor{white}{\textbf{Q03}} & \textcolor{white}{\textbf{Q04}} & \textcolor{white}{\textbf{Q05}} &
+  \textcolor{white}{\textbf{Q06}} & \textcolor{white}{\textbf{Q07}} & \textcolor{white}{\textbf{Q08}} & \textcolor{white}{\textbf{Q09}} & \textcolor{white}{\textbf{Q10}} \\
+  \midrule
+  \textbf{B} & \textbf{C} & \textbf{C} & \textbf{B} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{B} & \textbf{A*} & \textbf{A} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize \emph{*Q09: Alternativa A ($80$ minutos), corrigindo o erro de digitação no cabeçalho do gabarito do PDF original.}}
+
+\end{document}
